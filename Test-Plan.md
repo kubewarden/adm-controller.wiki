@@ -13,7 +13,6 @@ kubectl get pods
 ```bash
 kubectl get  crds
 ```
-
 ### Expected Results
 The Kubewarden stack should be installed and properly configured in the Kubernetes cluster
 
@@ -132,6 +131,26 @@ EOF
 ```
 ### Expected Results
 The `kubectl` command used to create the pod should not fail and the pod should be created.
+
+
+## User should be able to delete policy
+### Prerequisites
+A Kubernetes cluster with Kubewarden installed and a policy defined.
+### Steps
+1. Delete the policy defined in the cluster
+```bash
+kubectl  delete -f "privileged-policy.yaml" 
+```
+2. Check if the policy is not listed as a `ClusterAdimissionPolicy` 
+```bash
+kubectl get  clusteradmissionpolicy.policies.kubewarden.io
+```
+3. Check if the policy server is up and running
+```bash
+kubectl get pods
+```
+### Expected results
+The policy should be removed from the cluster
 
 
 ## Uninstall Kubewarden
