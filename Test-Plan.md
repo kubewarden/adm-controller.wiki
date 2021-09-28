@@ -19,6 +19,7 @@ kubectl get pods
 ```bash
 kubectl get  crds
 ```
+5. Check if there is a `default` PolicyServer up and running
 ### Expected Results
 The Kubewarden stack should be installed and properly configured in the Kubernetes cluster
 
