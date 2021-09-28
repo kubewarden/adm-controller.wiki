@@ -50,7 +50,7 @@ kubectl get pods
 ### Expected results
 The policy should be installed in the cluster and active
 
-## Try to create a pod violating a policy should fail
+## Trying to create a pod violating a policy should fail
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
 ### Steps
@@ -92,7 +92,7 @@ EOF
 ### Expected Results
 The `kubectl` command used to create the pod should fail.
 
-## Try to create a pod not violating a policy should succeed. 
+## Trying to create a pod not violating a policy should succeed. 
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
 ### Steps
