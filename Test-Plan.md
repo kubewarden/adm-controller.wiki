@@ -1,3 +1,5 @@
+The test cases described in this document pretend to be standalone tests. So, it may have duplicate steps which can be optimize when writing the actual tests in the CI pipeline.
+
 ## Kubewarden installation 
 Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
 ### Prerequisites
