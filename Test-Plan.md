@@ -1,27 +1,57 @@
 ## Kubewarden installation 
 Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
+### Prerequisites
+Kubernetes cluster up and running
 ### Steps
 1. Run the commands to install Kubewarden using the Helm charts. See more about the command in the [Quick start documentation](https://docs.kubewarden.io/quick-start.html)
 2. Wait installation to finish
-3. Check if the Kubewarden is installed and the custom resource definition is configured
+3. Check if the Kubewarden controller pod running
+```bash
+kubectl get pods
+```
+4. Check if the `ClusterAdmissionPolicy` custom resource definition is installed
+```bash
+kubectl get  crds
+```
 
 ### Expected Results
 The Kubewarden stack should be installed and properly configured in the Kubernetes cluster
 
-## Uninstall Kubewarden
-Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
-
+## User should be able to deploy policy
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
-
 ### Steps
-1. Delete all `ClusterAdimissionPolicy` resources
-2. Wait for the for the kubewarden-controller to remove all the Kubernetes `ValidatingWebhookConfiguration` and the `MutatingWebhookConfiguration` resources it created. 
-3. Uninstall the Helm chart
-### Expected Results
-After the deinstallation process all the Kubewarden stack should be removed.
+1. Define a `ClusterAdimissionPolicy`
+```bash
+kubectl apply -f - <<EOF
+apiVersion: policies.kubewarden.io/v1alpha2
+kind: ClusterAdmissionPolicy
+metadata:
+  name: privileged-pods
+spec:
+  module: registry://ghcr.io/kubewarden/policies/pod-privileged:v0.1.5
+  rules:
+  - apiGroups: [""]
+    apiVersions: ["v1"]
+    resources: ["pods"]
+    operations:
+    - CREATE
+    - UPDATE
+  mutating: false
+EOF
+```
+2. Check if the policy is listed as a `ClusterAdimissionPolicy` 
+```bash
+kubectl get  clusteradmissionpolicy.policies.kubewarden.io
+```
+3. Check if the policy server is up and running
+```bash
+kubectl get pods
+```
+### Expected results
+The policy should be installed in the cluster and active
 
-## Try to create a pod violating a policy
+## Try to create a pod violating a policy should fail
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
 ### Steps
@@ -63,7 +93,7 @@ EOF
 ### Expected Results
 The `kubectl` command used to create the pod should fail.
 
-## Try to create a pod not violating a policy
+## Try to create a pod not violating a policy should succeed. 
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
 ### Steps
@@ -103,4 +133,17 @@ EOF
 ### Expected Results
 The `kubectl` command used to create the pod should not fail and the pod should be created.
 
+
+## Uninstall Kubewarden
+Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
+
+### Prerequisites
+A Kubernetes cluster with Kubewarden installed.
+
+### Steps
+1. Delete all `ClusterAdimissionPolicy` resources
+2. Wait for the for the kubewarden-controller to remove all the Kubernetes `ValidatingWebhookConfiguration` and the `MutatingWebhookConfiguration` resources it created. 
+3. Uninstall the Helm chart
+### Expected Results
+After the deinstallation process all the Kubewarden stack should be removed.
 
