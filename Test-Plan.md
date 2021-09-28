@@ -1,6 +1,6 @@
 The test cases described in this document pretend to be standalone tests. So, it may have duplicate steps which can be optimize when writing the actual tests in the CI pipeline.
 
-## Kubewarden installation 
+## User should be able to install Kubewarden with Helm chart 
 Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
 ### Prerequisites
 Kubernetes cluster up and running
@@ -159,7 +159,7 @@ kubectl get pods
 The policy should be removed from the cluster
 
 
-## Uninstall Kubewarden
+## User should be able to uninstall Kubewarden
 Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
 
 ### Prerequisites
