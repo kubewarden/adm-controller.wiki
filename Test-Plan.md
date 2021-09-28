@@ -35,6 +35,7 @@ kind: ClusterAdmissionPolicy
 metadata:
   name: privileged-pods
 spec:
+  policyServer: default
   module: registry://ghcr.io/kubewarden/policies/pod-privileged:v0.1.5
   rules:
   - apiGroups: [""]
@@ -63,12 +64,12 @@ A Kubernetes cluster with Kubewarden installed.
 ### Steps
 1. Define a `ClusterAdmissionPolicy`
 ```bash
-kubectl apply -f - <<EOF
 apiVersion: policies.kubewarden.io/v1alpha2
 kind: ClusterAdmissionPolicy
 metadata:
   name: privileged-pods
 spec:
+  policyServer: default
   module: registry://ghcr.io/kubewarden/policies/pod-privileged:v0.1.5
   rules:
   - apiGroups: [""]
@@ -111,6 +112,7 @@ kind: ClusterAdmissionPolicy
 metadata:
   name: privileged-pods
 spec:
+  policyServer: default
   module: registry://ghcr.io/kubewarden/policies/pod-privileged:v0.1.5
   rules:
   - apiGroups: [""]
