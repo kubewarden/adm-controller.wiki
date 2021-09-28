@@ -3,7 +3,7 @@ The test cases described in this document pretend to be standalone tests. So, it
 The described tests follow the [new architecture](https://github.com/kubewarden/kubewarden-controller/blob/main/rfc/0001-policy-server-custom-resource.md). So, those changes should be merged before start to develop the test cases. 
 
 ***
-#Tests cases
+# Tests cases
 
 ## User should be able to install Kubewarden with Helm chart 
 Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
