@@ -3,7 +3,11 @@ Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-s
 ### Prerequisites
 Kubernetes cluster up and running
 ### Steps
-1. Run the commands to install Kubewarden using the Helm charts. See more about the command in the [Quick start documentation](https://docs.kubewarden.io/quick-start.html)
+1. Run the commands to install Kubewarden using the Helm charts.
+```bash
+helm repo add kubewarden https://charts.kubewarden.io
+helm install --namespace kubewarden --create-namespace kubewarden-controller kubewarden/kubewarden-controller
+```
 2. Wait installation to finish
 3. Check if the Kubewarden controller pod running
 ```bash
