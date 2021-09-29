@@ -235,7 +235,7 @@ metadata:
   name: psp-user-group
 spec:
   policyServer: default
-  module: registry://ghcr.io/jvanz/policies/psp-user-group:latest
+  module: registry://ghcr.io/kubewarden/policies/psp-user-group:latest
   rules:
   - apiGroups: [""]
     apiVersions: ["v1"]
