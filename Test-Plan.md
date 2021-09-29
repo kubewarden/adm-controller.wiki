@@ -219,3 +219,65 @@ EOF
 2. Check if there are two PolicyServer instances. The instance created by the user and the default one
 ###Expected results
 The cluster should have two PolicyServer running the default one and another one defined by the user
+
+## User request should be mutated when necessary
+This test case will use the `psp-user-group` as the mutating policy. But this should be applicable for any mutating policy
+### Prerequisites
+Kubernetes cluster with Kuberwarden installed
+
+### Steps
+1. Install a mutating policy
+```bash
+kubectl apply -f - <<EOF
+apiVersion: policies.kubewarden.io/v1alpha2
+kind: ClusterAdmissionPolicy
+metadata:
+  name: psp-user-group
+spec:
+  policyServer: default
+  module: registry://ghcr.io/jvanz/policies/psp-user-group:latest
+  rules:
+  - apiGroups: [""]
+    apiVersions: ["v1"]
+    resources: ["pods"]
+    operations:
+    - CREATE
+    - UPDATE
+  mutating: true
+  settings:
+    run_as_user: 
+      rule: "MustRunAs"
+      ranges:
+        - min: 1000
+          max: 2000
+        - min: 3000
+          max: 4000
+    run_as_group: 
+      rule: "RunAsAny"
+    supplemental_groups: 
+      rule: "RunAsAny"
+EOF
+```
+2. Wait for policy to be active
+3. Deploy a pod that needs to be mutated by the policy. 
+```bash
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pause-user-group
+spec:
+  containers:
+    - name: pause
+      image: k8s.gcr.io/pause
+```
+4. Wait the pod to be created and check if the required data is set. For the policy used in this example, the pod should have the `securityContext` configuration for the container set with the `runAsUser: 1000`.
+```bash
+kubectl get pod pause-user-group -o json | jq ".spec.containers[].securityContext"        
+{
+  "runAsUser": 1000
+}
+```
+
+
+### Expected results
+Mutate policy should mutate the request adding or updating data
