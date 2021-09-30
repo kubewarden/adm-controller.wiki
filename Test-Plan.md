@@ -184,7 +184,7 @@ After the deinstallation process all the Kubewarden stack should be removed.
 This test case is based on the latest changes in the Kuberwarden architecture.
 ### Prerequisites
 Kubernetes cluster with Kubewarden stack installed
-###Steps
+### Steps
 1. Deploy a PolicyServer
 ```bash
 kubectl apply -f - <<EOF
