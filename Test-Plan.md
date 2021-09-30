@@ -10,13 +10,16 @@ Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-s
 ### Prerequisites
 Kubernetes cluster up and running
 ### Steps
-1. Run the commands to install Kubewarden using the Helm charts.
+1. Install and configure [cert manager](https://cert-manager.io/docs/installation/)
+2. Run the commands to install Kubewarden using the Helm charts.
 ```bash
+kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.5.3/cert-manager.yaml
 helm repo add kubewarden https://charts.kubewarden.io
-helm install --namespace kubewarden --create-namespace kubewarden-controller kubewarden/kubewarden-controller
+helm install --create-namespace -n kubewarden kubewarden-crds kubewarden/kubewarden-crds
+helm install --wait -n kubewarden kubewarden-controller kubewarden/kubewarden-controller
 ```
-2. Wait installation to finish
-3. Check if the Kubewarden controller pod running
+3. Wait installation to finish
+4. Check if the Kubewarden controller pod running
 ```bash
 kubectl get pods
 ```
@@ -174,9 +177,12 @@ Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-s
 A Kubernetes cluster with Kubewarden installed.
 
 ### Steps
-1. Delete all `ClusterAdimissionPolicy` resources
-2. Wait for the for the kubewarden-controller to remove all the Kubernetes `ValidatingWebhookConfiguration` and the `MutatingWebhookConfiguration` resources it created. 
-3. Uninstall the Helm chart
+1. Uninstall Kubewarden stack using Helm
+```bash 
+helm uninstall -n kubewarden kubewarden-controller
+helm uninstall -n kubewarden kubewarden-crds
+```
+2. Wait for the for the removal of all resources associated with Kuberwarden chart. Including the Kubewarden controller, policy servers, policies, CRD. 
 ### Expected Results
 After the deinstallation process all the Kubewarden stack should be removed.
 
