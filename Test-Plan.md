@@ -2,6 +2,8 @@ The test cases described in this document pretend to be standalone tests. So, it
 
 The described tests follow the [new architecture](https://github.com/kubewarden/kubewarden-controller/blob/main/rfc/0001-policy-server-custom-resource.md). So, those changes should be merged before start to develop the test cases. 
 
+**This is a live document. If you miss some test case, please, add it!**
+
 ***
 # Tests cases
 
