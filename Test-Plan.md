@@ -173,7 +173,51 @@ kubectl get pods
 The policy should be removed from the cluster
 
 
+## User should be able to edit a PolicyServer
+### Prerequisites
+Kubernetes cluster with Kubewarden stack installed
+### Steps
+1. Deploy a PolicyServer
+```bash
+kubectl apply -f - <<EOF
+apiVersion: policies.kubewarden.io/v1alpha2
+kind: PolicyServer
+metadata:
+  name: reserved-instance-for-tenant-a
+spec:
+  image: ghcr.io/kubewarden/policy-server:v1.0.0
+  replicaSize: 2
+  sources:
+    insecure:
+    - insecure1.registry.foo.bar
+    - insecure2.registry.foo.bar
+    secure:
+    - name: self-signed1.registry.com
+      certificate: <base64 blob>
+    - name: self-signed2.registry.com
+      certificateFrom:
+        configMapKeyRef:
+          name: name-of-the-configmap
+          key: ca_key_name
+  env:
+  - name: KUBEWARDEN_LOG_LEVEL
+    value: debug
+  - name: KUBEWARDEN_LOG_FMT
+    value: jaeger
+  annotations:
+    sidecar.jaegertracing.io/inject: default
+EOF
+```
+2. Check if there are two PolicyServer instances. The instance created by the user and the default one.
 
+3. Patch the PolicyServer so it has 3 replicas:
+```console
+kubectl patch policyserver default --type=merge -p '{"spec": {"replicas": 3}}'
+```
+4. Check that 3 pods for that PolicyServer have been created.
+
+### Expected results
+The cluster should have two PolicyServers running the default one and another one defined by the user, with 3 replicas.
 
 ## User should be able to deploy a new PolicyServer
 This test case is based on the latest changes in the Kuberwarden architecture.
@@ -212,7 +256,8 @@ spec:
 EOF
 ```
 2. Check if there are two PolicyServer instances. The instance created by the user and the default one
-###Expected results
+
+### Expected results
 The cluster should have two PolicyServer running the default one and another one defined by the user
 
 ## User request should be mutated when necessary
