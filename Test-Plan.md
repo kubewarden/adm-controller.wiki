@@ -69,6 +69,8 @@ kubectl get pods
 ### Expected results
 The policy should be installed in the cluster and active
 
+
+
 ## Trying to create a pod violating a policy should fail
 ### Prerequisites
 A Kubernetes cluster with Kubewarden installed.
@@ -171,6 +173,81 @@ kubectl get pods
 ```
 ### Expected results
 The policy should be removed from the cluster
+
+## User should be able to edit policy
+### Prerequisites
+A Kubernetes cluster with Kubewarden installed.
+### Steps
+1. Define a `ClusterAdimissionPolicy`
+```bash
+kubectl apply -f - <<EOF
+apiVersion: policies.kubewarden.io/v1alpha2
+kind: ClusterAdmissionPolicy
+metadata:
+  name: privileged-pods
+spec:
+  policyServer: default
+  module: registry://ghcr.io/kubewarden/policies/pod-privileged:v0.1.5
+  rules:
+  - apiGroups: [""]
+    apiVersions: ["v1"]
+    resources: ["pods"]
+    operations:
+    - CREATE
+    - UPDATE
+  mutating: false
+EOF
+```
+2. Check if the policy is listed as a `ClusterAdimissionPolicy` 
+```bash
+kubectl get  clusteradmissionpolicy.policies.kubewarden.io
+```
+3. Check if the policy server is up and running
+```bash
+kubectl get pods
+```
+
+4. Trying to edit the spec.policyServer should fail, as it is immutable.
+```console
+kubectl patch clusteradmissionpolicy privileged-pods --type=merge -p '{"spec": {"policyServer": "my-policyserver"}}'
+The ClusterAdmissionPolicy "privileged-pods" is invalid: spec.policyServer: Forbidden: the field is immutable
+```
+
+5. Change the rules and remove the CREATE:
+```console
+kubectl patch clusteradmissionpolicy privileged-pods --type=json -p '[      
+ {
+  "op": "remove",
+  "path": "/spec/rules/0/operations/1"
+ },
+ {
+  "op": "replace",
+  "path": "/spec/rules/0/operations/0",
+  "value": "UPDATE"
+ }
+]'
+clusteradmissionpolicy.policies.kubewarden.io/privileged-pods patched
+```
+
+6. Trying to deploy a new privileged pod should succeed
+```console
+```bash
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privileged-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      securityContext:
+          privileged: true
+EOF
+```
+
+### Expected results
+The policy should be installed in the cluster and active. The policy should be modified to allow CREATE of privileged pods.
 
 
 ## User should be able to edit a PolicyServer
