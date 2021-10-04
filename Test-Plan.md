@@ -1,4 +1,4 @@
-The test cases described in this document pretend to be standalone tests. So, it may have duplicate steps which can be optimize when writing the actual tests in the CI pipeline.
+The test cases described in this document pretend to be standalone tests. So, it may have duplicate steps which can be optimized when writing the actual tests in the CI pipeline.
 
 The described tests follow the [new architecture](https://github.com/kubewarden/kubewarden-controller/blob/main/rfc/0001-policy-server-custom-resource.md). So, those changes should be merged before start to develop the test cases. 
 
@@ -16,6 +16,7 @@ Kubernetes cluster up and running
 2. Run the commands to install Kubewarden using the Helm charts.
 ```bash
 kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.5.3/cert-manager.yaml
+kubectl wait --for=condition=Available deployment --timeout=2m -n cert-manager --all
 helm repo add kubewarden https://charts.kubewarden.io
 helm install --create-namespace -n kubewarden kubewarden-crds kubewarden/kubewarden-crds
 helm install --wait -n kubewarden kubewarden-controller kubewarden/kubewarden-controller
@@ -172,21 +173,7 @@ kubectl get pods
 The policy should be removed from the cluster
 
 
-## User should be able to uninstall Kubewarden
-Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
 
-### Prerequisites
-A Kubernetes cluster with Kubewarden installed.
-
-### Steps
-1. Uninstall Kubewarden stack using Helm
-```bash 
-helm uninstall -n kubewarden kubewarden-controller
-helm uninstall -n kubewarden kubewarden-crds
-```
-2. Wait for the for the removal of all resources associated with Kuberwarden chart. Including the Kubewarden controller, policy servers, policies, CRD. 
-### Expected Results
-After the deinstallation process all the Kubewarden stack should be removed.
 
 ## User should be able to deploy a new PolicyServer
 This test case is based on the latest changes in the Kuberwarden architecture.
@@ -289,3 +276,25 @@ kubectl get pod pause-user-group -o json | jq ".spec.containers[].securityContex
 
 ### Expected results
 Mutate policy should mutate the request adding or updating data
+
+
+## User should be able to uninstall Kubewarden
+Test based on the [Quick start documentation](https://docs.kubewarden.io/quick-start.html#uninstall).
+
+### Prerequisites
+A Kubernetes cluster with Kubewarden installed.
+
+### Steps
+1. Uninstall Kubewarden controller and related resources using Helm
+```bash 
+helm uninstall -n kubewarden kubewarden-controller
+```
+Wait for the for the removal of all resources associated with Kuberwarden chart. Including the Kubewarden controller, policy servers, policies.
+
+2. Uninstall CRDs
+```bash
+helm uninstall -n kubewarden kubewarden-crds
+```
+
+### Expected Results
+After the deinstallation process all the Kubewarden stack should be removed.
