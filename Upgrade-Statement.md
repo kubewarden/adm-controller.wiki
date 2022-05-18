@@ -1,7 +1,7 @@
 # Kubewarden upgrade statement
 > This document has been wrote considering the single version proposal: https://github.com/kubewarden/rfc/pull/4/files
 
-This document describes how Kubewarden versioning works and how users can upgrade their stack. The Kubewarden project uses [Semantic versioning](https://semver.org/) to define the version of all its components. In other words, the version follows the `MAJOR.MINOR.PATCH` pattern.  The supported versions are the two latest.  This means that if the latest version released of the Kubewarden components is `1.2.0`. Both `1.2.0` and `1.1.0` version are under active maintenance. 
+This document describes how Kubewarden versioning works and how users can upgrade their stack. The Kubewarden project uses [Semantic versioning](https://semver.org/) to define the version of all its components. In other words, the version follows the `MAJOR.MINOR.PATCH` pattern.  The supported versions are the two latest releases.  This means that if the latest version released of the Kubewarden components is `1.2.0`. Both `1.2.0` and `1.1.0` version are under active maintenance. 
 
 The Kubewarden components are:
 
