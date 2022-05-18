@@ -15,7 +15,7 @@ The Kubewarden components that follow the rules described here are:
 
 ## Version compatibility among components
 
-`kubewarden-controller`, `policy-server` and `kwctl` should run the same `MAJOR`/`MINOR` . Therefore, if the `kubewarden-controller` version running is `1.1.x` the `policy-server` and `kwctl` version in use should be `1.1.x`  as well.
+`kubewarden-controller`, `policy-server` and `kwctl` should run the same `MAJOR`/`MINOR` . Therefore, if the `kubewarden-controller` version running is `1.1.x`, the `policy-server` and `kwctl` version in use should be `1.1.x`  as well.
 
 Considering that `kwctl` and `policy-server` should run policies from older versions. Policies and the SDKs used to write them are independent from the other components. Their version does not need to be synchronized with the remain of the components. 
 
